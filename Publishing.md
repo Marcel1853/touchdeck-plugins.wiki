@@ -23,8 +23,10 @@ via **Check for updates**.
 
 ## 3. Share without the marketplace
 
-Anyone can install the plugin right away: open **Plugins › Marketplace**, enter
-`your-name/touchdeck-my-plugin` at the top and click **Check**.
+Anyone can install the plugin right away, even without a marketplace entry: open
+**Plugins › Marketplace**, enter `your-name/touchdeck-my-plugin` (or the GitHub link) at
+the top and click **Check**. TouchDeck then points out that the plugin is not in the
+marketplace and that installing it is at the user's own risk.
 
 ## 4. Into the marketplace
 

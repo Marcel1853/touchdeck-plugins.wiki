@@ -23,8 +23,10 @@ Nutzer bekommen es über **Nach Update suchen**.
 
 ## 3. Ohne Marktplatz teilen
 
-Jeder kann das Plugin sofort installieren: **Plugins › Marktplatz** öffnen, oben
-`dein-name/touchdeck-mein-plugin` eingeben und **Prüfen** klicken.
+Jeder kann das Plugin sofort installieren, auch ohne Eintrag im Marktplatz:
+**Plugins › Marktplatz** öffnen, oben `dein-name/touchdeck-mein-plugin` (oder den
+GitHub-Link) eingeben und **Prüfen** klicken. TouchDeck weist dann darauf hin, dass das
+Plugin nicht im Marktplatz steht und die Installation auf eigene Gefahr geschieht.
 
 ## 4. In den Marktplatz
 
