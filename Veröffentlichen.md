@@ -1,0 +1,51 @@
+# Veröffentlichen
+
+TouchDeck installiert Plugins nur aus **öffentlichen GitHub-Repos**. So kann jeder den
+Quelltext ansehen, bevor er ein Plugin installiert.
+
+## 1. Repo anlegen
+
+- Öffentliches Repo, z. B. `touchdeck-mein-plugin`.
+- `plugin.json` und Code in den **Hauptordner** (nicht in einen Unterordner).
+- Ein `README.md` mit Beschreibung, Bildschirmfoto und – bei erweiterten Plugins –
+  den Voraussetzungen.
+- Eine Lizenz (z. B. MIT), damit andere wissen, was sie mit dem Code dürfen.
+
+## 2. Release erstellen
+
+Auf GitHub unter **Releases › Draft a new release** einen Tag wie `v1.0.0` anlegen.
+TouchDeck installiert immer das neueste Release, ohne Release den Hauptzweig. Mit
+Releases bekommen Nutzer nur fertige Stände, nicht jeden Zwischenstand.
+
+Bei einem Update `version` in `plugin.json` erhöhen und ein neues Release anlegen.
+Nutzer bekommen es über **Nach Update suchen**.
+
+## 3. Ohne Marktplatz teilen
+
+Jeder kann das Plugin sofort installieren: **Plugins › Marktplatz** öffnen, oben
+`dein-name/touchdeck-mein-plugin` eingeben und **Prüfen** klicken.
+
+## 4. In den Marktplatz
+
+Pull Request an
+[Marcel1853/touchdeck-plugins](https://github.com/Marcel1853/touchdeck-plugins) mit
+einem neuen Eintrag in `plugins.json`:
+
+```json
+{
+  "repo": "dein-name/touchdeck-mein-plugin",
+  "name": "Mein Plugin",
+  "description": "Was es macht, in einem Satz",
+  "author": "Dein Name"
+}
+```
+
+Bitte vorher die [[Richtlinien]] lesen.
+
+## Was TouchDeck beim Installieren prüft
+
+- Das Repo ist öffentlich.
+- `plugin.json` ist gültig.
+- Der Nutzer sieht Quelle, Version und Berechtigungen und bestätigt.
+- Installiert wird genau der Stand, der geprüft wurde: Ändert sich zwischen Vorschau
+  und Installation eine Datei, bricht TouchDeck ab.
