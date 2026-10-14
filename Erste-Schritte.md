@@ -33,7 +33,8 @@ mein-plugin/
 ```
 
 Die `id` des Plugins besteht aus Kleinbuchstaben, Ziffern und Bindestrichen und muss
-eindeutig sein.
+eindeutig sein. Kennungen (`id`, `key`) am besten auf Englisch und ohne Umlaute; die
+angezeigten Texte dürfen übersetzt werden (siehe [[Referenz]]).
 
 ## 3. plugin.js
 

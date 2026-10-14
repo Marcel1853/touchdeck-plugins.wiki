@@ -112,4 +112,4 @@ Alle Aufrufe sind synchron, `await` ist nicht nötig. Jedes Plugin läuft in ein
 eigenen Thread, langsame Anfragen halten TouchDeck nicht auf.
 
 Vollständiges Beispiel:
-[`beispiele/beispiel`](https://github.com/Marcel1853/touchdeck-plugins/tree/main/beispiele/beispiel)
+[`examples/example`](https://github.com/Marcel1853/touchdeck-plugins/tree/main/examples/example)

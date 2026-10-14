@@ -9,6 +9,7 @@
 | `version` | | z. B. `1.2.0` |
 | `author` | | Name des Entwicklers |
 | `description` | | Kurzbeschreibung (bis 400 Zeichen) |
+| `license` | | Lizenz, z. B. `MIT` oder `Alle Rechte vorbehalten` – siehe [[Richtlinien]] |
 | `main` | | Skript eines normalen Plugins, Standard `plugin.js` (im Hauptordner) |
 | `native.command` | | Startbefehl eines [[erweiterten Plugins|Erweiterte Plugins]] als Liste, z. B. `["python3", "plugin.py"]` |
 | `permissions.http` | | erlaubte Adressen (nur normale Plugins): `"api.example.com"`, `"*.example.org"`, `"lan"` |
@@ -17,6 +18,19 @@
 | `settings` | | Einstellungen des Plugins (siehe unten) |
 | `actions` | | Aktionen (bis 50) |
 | `triggers` | | Auslöser (bis 50) |
+
+### Übersetzungen
+
+Jeder Text (`name`, `description`, `label`, `placeholder`, Beschriftungen von
+Auswahlwerten) darf statt eines Texts eine Übersetzung sein:
+
+```json
+"label": { "en": "Turn on", "de": "Einschalten" }
+```
+
+TouchDeck zeigt die eingestellte Sprache; fehlt sie, Englisch, sonst Deutsch, sonst die
+erste. Sprachkürzel: zwei Buchstaben (`de`, `en`, `fr`) oder mit Land (`pt-br`).
+Kennungen (`id`, `key`) bleiben immer gleich – nur die Anzeige wird übersetzt.
 
 ### Aktionen und Auslöser
 

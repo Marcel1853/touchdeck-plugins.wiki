@@ -1,16 +1,19 @@
-**[[Start|Home]]**
+**🇬🇧 English**
+- [[Home]]
+- [[Getting started|Getting-Started]]
+- [[Regular plugins|Regular-Plugins]]
+- [[Advanced plugins|Advanced-Plugins]]
+- [[Reference]]
+- [[Publishing]]
+- [[Guidelines]]
+- [[Troubleshooting]]
 
-**Einführung**
+**🇩🇪 Deutsch**
+- [[Startseite]]
 - [[Erste Schritte]]
-- [[Veröffentlichen]]
-
-**Anleitungen**
 - [[Normale Plugins]]
 - [[Erweiterte Plugins]]
-
-**Referenz**
 - [[Referenz]]
-
-**Sonstiges**
+- [[Veröffentlichen]]
 - [[Richtlinien]]
 - [[Fehlersuche]]

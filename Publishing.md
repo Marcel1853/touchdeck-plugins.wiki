@@ -1,0 +1,53 @@
+# Publishing
+
+TouchDeck only installs plugins from **public GitHub repos**. That way everyone can
+read the source before installing a plugin.
+
+## 1. Create a repo
+
+- Public repo, e.g. `touchdeck-my-plugin`.
+- `plugin.json` and code in the **root folder** (not in a subfolder).
+- A `README.md` with a description, a screenshot and – for advanced plugins – the
+  requirements.
+- A license (`LICENSE` file and `license` in `plugin.json`) so others know what they
+  may do with the code – see [[Guidelines]].
+
+## 2. Create a release
+
+On GitHub under **Releases › Draft a new release** create a tag like `v1.0.0`.
+TouchDeck always installs the latest release, or the default branch if there is no
+release. With releases users only get finished versions, not every work in progress.
+
+For an update, raise `version` in `plugin.json` and create a new release. Users get it
+via **Check for updates**.
+
+## 3. Share without the marketplace
+
+Anyone can install the plugin right away: open **Plugins › Marketplace**, enter
+`your-name/touchdeck-my-plugin` at the top and click **Check**.
+
+## 4. Into the marketplace
+
+Open a pull request against
+[Marcel1853/touchdeck-plugins](https://github.com/Marcel1853/touchdeck-plugins) with a
+new entry in `plugins.json`:
+
+```json
+{
+  "repo": "your-name/touchdeck-my-plugin",
+  "name": { "en": "My plugin", "de": "Mein Plugin" },
+  "description": { "en": "What it does, in one sentence", "de": "Was es macht, in einem Satz" },
+  "author": "Your name",
+  "license": "MIT"
+}
+```
+
+Please read the [[Guidelines]] first.
+
+## What TouchDeck checks when installing
+
+- The repo is public.
+- `plugin.json` is valid.
+- The user sees source, version, license and permissions and confirms.
+- Exactly the checked version is installed: if any file changes between preview and
+  installation, TouchDeck aborts.

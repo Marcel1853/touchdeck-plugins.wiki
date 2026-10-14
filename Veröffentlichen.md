@@ -9,7 +9,8 @@ Quelltext ansehen, bevor er ein Plugin installiert.
 - `plugin.json` und Code in den **Hauptordner** (nicht in einen Unterordner).
 - Ein `README.md` mit Beschreibung, Bildschirmfoto und – bei erweiterten Plugins –
   den Voraussetzungen.
-- Eine Lizenz (z. B. MIT), damit andere wissen, was sie mit dem Code dürfen.
+- Eine Lizenz (`LICENSE`-Datei und `license` in `plugin.json`), damit andere wissen,
+  was sie mit dem Code dürfen – siehe [[Richtlinien]].
 
 ## 2. Release erstellen
 
@@ -36,7 +37,8 @@ einem neuen Eintrag in `plugins.json`:
   "repo": "dein-name/touchdeck-mein-plugin",
   "name": "Mein Plugin",
   "description": "Was es macht, in einem Satz",
-  "author": "Dein Name"
+  "author": "Dein Name",
+  "license": "MIT"
 }
 ```
 

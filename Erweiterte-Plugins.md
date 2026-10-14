@@ -104,8 +104,8 @@ readline.createInterface({ input: process.stdin }).on('line', (line) => {
 ```
 
 Vollständige Beispiele:
-[`beispiel-erweitert`](https://github.com/Marcel1853/touchdeck-plugins/tree/main/beispiele/beispiel-erweitert) (Python) und
-[`beispiel-node`](https://github.com/Marcel1853/touchdeck-plugins/tree/main/beispiele/beispiel-node) (Node.js).
+[`example-python`](https://github.com/Marcel1853/touchdeck-plugins/tree/main/examples/example-python) (Python) und
+[`example-node`](https://github.com/Marcel1853/touchdeck-plugins/tree/main/examples/example-node) (Node.js).
 
 ## Abhängigkeiten
 
