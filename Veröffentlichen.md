@@ -44,6 +44,10 @@ einem neuen Eintrag in `plugins.json`:
 }
 ```
 
+Liegt dein Plugin in einem Unterordner eines Repos (mehrere Plugins in einem Repo), kommt
+`"path": "ordner/des/plugins"` dazu. In TouchDeck kannst du auch `besitzer/repo/ordner`
+eingeben.
+
 Bitte vorher die [[Richtlinien]] lesen.
 
 ## Was TouchDeck beim Installieren prüft
