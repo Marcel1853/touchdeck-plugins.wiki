@@ -47,6 +47,10 @@ new entry in `plugins.json`:
 If your plugin lives in a sub-folder of a repo (several plugins in one repo), add
 `"path": "folder/of/the/plugin"`. In TouchDeck you can also enter `owner/repo/folder`.
 
+Your `README.md` is shown in the marketplace as the description (button “📖 Description”),
+`README.de.md` for German users if it exists. Relative images such as
+`![Screenshot](screenshot.png)` are loaded from your repo.
+
 Please read the [[Guidelines]] first.
 
 ## What TouchDeck checks when installing

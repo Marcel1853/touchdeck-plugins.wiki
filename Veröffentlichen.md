@@ -48,6 +48,10 @@ Liegt dein Plugin in einem Unterordner eines Repos (mehrere Plugins in einem Rep
 `"path": "ordner/des/plugins"` dazu. In TouchDeck kannst du auch `besitzer/repo/ordner`
 eingeben.
 
+Deine `README.md` erscheint im Marktplatz als Beschreibung (Knopf „📖 Beschreibung“), für
+deutsche Nutzer die `README.de.md`, falls vorhanden. Bilder mit relativem Pfad wie
+`![Bildschirmfoto](bildschirmfoto.png)` werden aus deinem Repo geladen.
+
 Bitte vorher die [[Richtlinien]] lesen.
 
 ## Was TouchDeck beim Installieren prüft
