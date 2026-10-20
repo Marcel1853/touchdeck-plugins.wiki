@@ -50,7 +50,8 @@ Ein `throw new Error('…')` meldet einen Fehler.
 ## 4. In TouchDeck testen
 
 1. **Plugins › Entwickeln** öffnen, den Ordner angeben (z. B. `~/mein-plugin`) und
-   **Laden** klicken.
+   **Laden** klicken – oder eine **ZIP-Datei** des Plugins wählen (Testmodus, wird ausgepackt
+   und geladen).
 2. Einen Button anlegen, im Aktions-Editor unter **Plugins › Mein Plugin** die
    Aktion „Hallo sagen“ hinzufügen und **Testen** drücken.
 3. Nach Änderungen am Code beim Plugin **Neu laden** klicken. Ausgaben von `td.log`

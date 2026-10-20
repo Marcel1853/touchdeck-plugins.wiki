@@ -50,7 +50,8 @@ Whatever the function returns shows up as a message in the editor and in the log
 
 ## 4. Try it in TouchDeck
 
-1. Open **Plugins › Develop**, enter the folder (e.g. `~/my-plugin`) and click **Load**.
+1. Open **Plugins › Develop**, enter the folder (e.g. `~/my-plugin`) and click **Load** – or
+   choose a **ZIP file** of the plugin (test mode, it is unpacked and loaded).
 2. Create a button, add the action "Say hello" from **Plugins › My plugin** in the
    action editor and press **Test**.
 3. After changing the code, click **Reload** on the plugin. Output of `td.log` is

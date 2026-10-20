@@ -15,6 +15,12 @@
 | `permissions.http` | | erlaubte Adressen (nur normale Plugins): `"api.example.com"`, `"*.example.org"`, `"lan"` |
 | `permissions.values` | | `true`: Werte lesen und setzen (nur normale Plugins) |
 | `permissions.notify` | | `true`: Benachrichtigungen (nur normale Plugins) |
+| `permissions.events` | | `true`: mit `td.on` auf TouchDeck-Ereignisse reagieren (nur normale Plugins) |
+| `permissions.deck` | | `true`: Bedienfeld steuern – Seiten zeigen, Aussehen von Buttons ändern, Timer (nur normale Plugins) |
+| `permissions.status` | | `true`: verbundene Geräte und Zustand von OBS, Twitch, Discord lesen (nur normale Plugins) |
+| `lives` | | eigene Live-Anzeigen `[{ "id", "label" }]` – im Editor unter „Plugin › Bezeichnung“ |
+| `looks` | | Designs für Buttons und Regler (siehe [[Icon-Pakete]]) |
+| `iconPacks` | | mitgelieferte Icon-Pakete (`.tdicons` im Plugin-Ordner), die beim Installieren importiert werden |
 | `settings` | | Einstellungen des Plugins (siehe unten) |
 | `actions` | | Aktionen (bis 50) |
 | `triggers` | | Auslöser (bis 50) |
@@ -44,6 +50,7 @@ Kennungen (`id`, `key`) bleiben immer gleich – nur die Anzeige wird übersetzt
 | `label` | Name im Editor |
 | `icon` | ein Emoji |
 | `fields` | Eingabefelder (bis 20) |
+| `returns` | nur Aktionen: welche Daten die Aktion zurückgibt (siehe unten) |
 
 ### Feldtypen
 
@@ -64,6 +71,28 @@ Quellen für `dynamic`: `variables` (Werte), `flows` (Vorlagen), `buttons`,
 `toggle-buttons`, `audio-sinks`, `audio-sources`, `windows`, `steam-games`,
 `obs-scenes`, `obs-inputs`.
 
+### Rückgabe als Daten
+
+Eine Aktion kann statt einer Meldung **Daten** zurückgeben. TouchDeck baut daraus selbst eine
+Anzeige; das Plugin braucht dafür keine eigene Oberfläche.
+
+```json
+{ "id": "status", "label": "Server-Status", "fields": [],
+  "returns": [
+    { "key": "players", "label": { "en": "Players", "de": "Spieler" }, "unit": "number" },
+    { "key": "memory",  "label": "RAM", "unit": "mb" },
+    { "key": "uptime",  "label": { "en": "Uptime", "de": "Laufzeit" }, "unit": "seconds" }
+  ] }
+```
+
+Einheiten: `number`, `bytes`, `kb`, `mb`, `gb`, `seconds`, `ms`, `percent`, `text` –
+TouchDeck macht daraus lesbare Werte (4210 MB → „4,1 GB“, 50432 s → „14 h“).
+
+- **Anzeige:** Live-Anzeige „Plugin › Aktion (Ergebnis)“ an einem Button zeigt nach jedem
+  Aufruf eine Liste aus Bezeichnung und Wert.
+- **Weiterverwenden:** Folgende Aktionen in derselben Liste bekommen `{Ergebnis.players}`
+  (englisch `{Result.players}`).
+
 ### Einstellungen
 
 ```json
@@ -77,15 +106,38 @@ in `td.settings`, ein erweitertes in der `start`-Nachricht.
 
 | Aufruf | Bedeutung |
 |---|---|
-| `td.action(id, (params, info) => …)` | Aktion ausführen; Rückgabe = Meldung, `throw` = Fehler |
+| `td.action(id, (params, info) => …)` | Aktion ausführen; Rückgabe = Meldung, ein **Objekt** = Daten (siehe oben), `throw` = Fehler |
 | `td.every(ms, () => …)` | Zeitgeber, mindestens 1000 ms |
 | `td.fire(trigger, daten)` | eigenen Auslöser melden |
 | `td.http(anfrage)` | Internet: `{ method, url, headers, body, json }` → `{ status, ok, body, json() }` |
 | `td.values.get(name)` / `td.values.set(name, wert)` | Werte (Berechtigung `values`) |
 | `td.notify(titel, text)` | Benachrichtigung (Berechtigung `notify`) |
+| `td.on(ereignis, (daten) => …)` | auf TouchDeck-Ereignisse reagieren, z. B. `page_view`, `app_focus`, `timer_done`, `value_change`; `'*'` = alle (Berechtigung `events`) |
+| `td.live.set(id, wert)` | eigene Live-Anzeige aus `lives`: Text oder `{ text, value, number, on, series }` (siehe unten) |
+| `td.deck.pages()` | Seiten mit Buttons `[{ id, name, buttons: [{ id, title }] }]` (Berechtigung `deck`) |
+| `td.deck.showPage(seite)` | Seite (ID oder Name) auf allen Geräten zeigen (Berechtigung `deck`) |
+| `td.deck.setLook(button, { title, color, textColor, icon })` / `td.deck.resetLook(button)` | Aussehen eines Buttons ändern bzw. zurücksetzen (Berechtigung `deck`) |
+| `td.deck.timer(name, op, sekunden)` | Timer steuern: `start`, `stop`, `reset`, `toggle` (Berechtigung `deck`) |
+| `td.status()` | `{ version, devices: [{ name, ip, page }], obs, twitch, discord }` (Berechtigung `status`) |
 | `td.log(…)` / `td.warn(…)` / `console.log(…)` | Protokoll |
 | `td.settings` | Einstellungen des Nutzers |
 | `td.plugin` | `{ id, name, version }` |
+
+### Live-Anzeigen mit Zahlen und Graphen
+
+```js
+td.live.set('strom', { text: '35,2 MW', number: 35.2 });           // echte Zahl für Graphen
+td.live.set('strom', { text: '66 MW', number: 66,
+                       series: { Dampf: 30.5, Solar: 12, Kern: 23.5 } }); // mehrere Reihen (gestapelt)
+td.live.set('fortschritt', { text: '40 %', value: 40, on: true });  // Balken 0–100, Aussehen „an“
+```
+
+## Fertige Seiten
+
+Liegen `.tdprofile`-Dateien im Plugin-Ordner (auch in Unterordnern, bis drei Ebenen tief;
+ein Ordner `pages/` wird in der Anzeige weggelassen), zeigt TouchDeck sie beim Plugin und unter
+**Seiten › Fertige Seiten**. Ein Klick importiert sie. Eine Seite exportiert man im Editor über
+die Seitenliste › „⋯“ › Profil exportieren.
 
 ## Nachrichten (erweiterte Plugins)
 

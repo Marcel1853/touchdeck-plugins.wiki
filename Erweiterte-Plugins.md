@@ -46,9 +46,11 @@ Netzwerk-Port.
 **Von TouchDeck**
 
 ```json
-{"type":"start","plugin":{"id":"…","name":"…","version":"…"},"settings":{…},"touchdeck":"0.8.0"}
+{"type":"start","plugin":{"id":"…","name":"…","version":"…"},"settings":{…},"touchdeck":"0.11.0"}
 {"type":"action","requestId":"r_1","id":"los","params":{…},"info":{"buttonId":"…","event":{…}}}
 {"type":"value","requestId":"…","value":"…"}
+{"type":"event","kind":"page_view","data":{…}}
+{"type":"reply","requestId":"c1","ok":true,"result":…}
 {"type":"stop"}
 ```
 
@@ -57,12 +59,23 @@ Netzwerk-Port.
 ```json
 {"type":"result","requestId":"r_1","ok":true,"message":"Fertig"}
 {"type":"result","requestId":"r_1","ok":false,"error":"Was schiefging"}
+{"type":"result","requestId":"r_1","ok":true,"data":{"players":7,"memory":4210}}
 {"type":"setValue","name":"Status","value":"läuft"}
 {"type":"getValue","requestId":"g1","name":"Status"}
 {"type":"fire","trigger":"fertig","data":{"Datei":"bild.png"}}
 {"type":"notify","title":"Fertig","body":"…"}
 {"type":"log","level":"info","message":"…"}
+{"type":"call","requestId":"c1","op":"deck.showPage","args":{"page":"OBS"}}
 ```
+
+- `event`: TouchDeck-Ereignisse (Seite geöffnet, Programm im Vordergrund, Timer abgelaufen …)
+  kommen von selbst, ohne Berechtigung.
+- `call` mit Antwort `reply`: dieselben Funktionen wie `td.live` / `td.deck` / `td.status` bei
+  normalen Plugins – `live.set` (`id`, `value`), `deck.pages`, `deck.showPage` (`page`),
+  `deck.setLook` (`button`, `look`), `deck.resetLook` (`button`), `deck.timer` (`name`, `op`,
+  `seconds`), `status`. Erweiterte Plugins brauchen dafür keine Berechtigung, `live.set` nur die
+  ID in `lives`.
+- `result` mit `data`: Rückgabe als Daten, siehe [[Referenz]].
 
 - Auf jede `action` muss genau ein `result` mit derselben `requestId` kommen (spätestens
   nach 30 Sekunden).
