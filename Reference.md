@@ -118,6 +118,7 @@ Types: `text`, `password`, `number`, `checkbox`. A regular plugin gets the value
 | `td.deck.showPage(page)` | show a page (ID or name) on all devices (permission `deck`) |
 | `td.deck.setLook(button, { title, color, textColor, icon })` / `td.deck.resetLook(button)` | change or reset the look of a button (permission `deck`) |
 | `td.deck.timer(name, op, seconds)` | control a timer: `start`, `stop`, `reset`, `toggle` (permission `deck`) |
+| `td.saver.set({ title, text, items: [{ label, text }], color })` / `td.saver.clear()` | card on the screensaver below the clock (permission `deck`; advanced plugins: `call` with `saver.set` / `saver.clear`) |
 | `td.status()` | `{ version, devices: [{ name, ip, page }], obs, twitch, discord }` (permission `status`) |
 | `td.log(…)` / `td.warn(…)` / `console.log(…)` | log |
 | `td.settings` | the user's settings |

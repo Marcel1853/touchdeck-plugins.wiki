@@ -118,6 +118,7 @@ in `td.settings`, ein erweitertes in der `start`-Nachricht.
 | `td.deck.showPage(seite)` | Seite (ID oder Name) auf allen Geräten zeigen (Berechtigung `deck`) |
 | `td.deck.setLook(button, { title, color, textColor, icon })` / `td.deck.resetLook(button)` | Aussehen eines Buttons ändern bzw. zurücksetzen (Berechtigung `deck`) |
 | `td.deck.timer(name, op, sekunden)` | Timer steuern: `start`, `stop`, `reset`, `toggle` (Berechtigung `deck`) |
+| `td.saver.set({ title, text, items: [{ label, text }], color })` / `td.saver.clear()` | Karte auf dem Bildschirmschoner unter der Uhr (Berechtigung `deck`; erweiterte Plugins: `call` mit `saver.set` / `saver.clear`) |
 | `td.status()` | `{ version, devices: [{ name, ip, page }], obs, twitch, discord }` (Berechtigung `status`) |
 | `td.log(…)` / `td.warn(…)` / `console.log(…)` | Protokoll |
 | `td.settings` | Einstellungen des Nutzers |
