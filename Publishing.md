@@ -60,3 +60,15 @@ Please read the [[Guidelines]] first.
 - The user sees source, version, license and permissions and confirms.
 - Exactly the checked version is installed: if any file changes between preview and
   installation, TouchDeck aborts.
+
+## Updates
+
+TouchDeck regularly checks for new versions of plugins installed from GitHub or the marketplace. For an
+update:
+
+1. Raise `version` in `plugin.json` (e.g. `1.2.0` → `1.3.0`).
+2. Push it or create a new release.
+
+Users then see “Update to 1.3.0” and update with one click; their settings are kept. Changed ready-made
+pages (`.tdprofile`) are replaced if they want. Bundled icon packs need a higher `version` in
+`pack.json` to be updated too.

@@ -61,3 +61,15 @@ Bitte vorher die [[Richtlinien]] lesen.
 - Der Nutzer sieht Quelle, Version und Berechtigungen und bestätigt.
 - Installiert wird genau der Stand, der geprüft wurde: Ändert sich zwischen Vorschau
   und Installation eine Datei, bricht TouchDeck ab.
+
+## Updates
+
+TouchDeck sucht regelmäßig nach neuen Versionen von Plugins, die über GitHub oder den Marktplatz
+installiert wurden. Für ein Update:
+
+1. `version` in `plugin.json` hochzählen (z. B. `1.2.0` → `1.3.0`).
+2. Hochladen bzw. einen neuen Release anlegen.
+
+Nutzer sehen dann „Update auf 1.3.0“ und aktualisieren mit einem Klick; ihre Einstellungen bleiben.
+Geänderte fertige Seiten (`.tdprofile`) werden auf Wunsch ersetzt. Mitgelieferte Icon-Pakete brauchen
+eine höhere `version` in `pack.json`, damit sie mit aktualisiert werden.
