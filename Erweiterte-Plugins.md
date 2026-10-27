@@ -34,6 +34,10 @@ Statt `main` gibt es einen Startbefehl:
 - `./name` meint eine Datei im Plugin-Ordner (z. B. ein fertiges Programm);
   `python3`, `node` usw. werden im Suchpfad gesucht.
 - Die Umgebungsvariable `TOUCHDECK_PLUGIN_DIR` enthält den Plugin-Ordner.
+- Unter Windows heißt `python3` oft `python`; TouchDeck findet es in beiden Fällen.
+- `"platforms": ["linux", "windows"]` sagt, auf welchen Systemen das Plugin läuft (fehlt
+  es, gilt: überall). Braucht es Linux-Programme wie xclip oder `/proc`, schreib
+  `["linux"]` – der Marktplatz zeigt unter Windows dann „nur Linux“.
 - Unterordner und beliebige Dateien sind erlaubt (bis 80 MB), ausführbare Dateien
   behalten ihr Ausführrecht.
 

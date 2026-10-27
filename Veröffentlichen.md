@@ -45,7 +45,8 @@ einem neuen Eintrag in `plugins.json`:
 ```
 
 Liegt dein Plugin in einem Unterordner eines Repos (mehrere Plugins in einem Repo), kommt
-`"path": "ordner/des/plugins"` dazu. In TouchDeck kannst du auch `besitzer/repo/ordner`
+`"path": "ordner/des/plugins"` dazu. Läuft es nur auf manchen Systemen, kommt dieselbe
+Liste `"platforms"` wie in deiner `plugin.json` dazu, z. B. `["linux"]`. In TouchDeck kannst du auch `besitzer/repo/ordner`
 eingeben.
 
 Deine `README.md` erscheint im Marktplatz als Beschreibung (Knopf „📖 Beschreibung“), für

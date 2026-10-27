@@ -35,6 +35,10 @@ Instead of `main` there is a start command:
 - `./name` means a file in the plugin folder (e.g. a compiled program); `python3`,
   `node` etc. are looked up in the search path.
 - The environment variable `TOUCHDECK_PLUGIN_DIR` contains the plugin folder.
+- On Windows, `python3` is often called `python`; TouchDeck finds it either way.
+- `"platforms": ["linux", "windows"]` states which systems the plugin runs on (missing
+  means everywhere). If it needs Linux tools such as xclip or `/proc`, write
+  `["linux"]` – the marketplace then shows “Linux only” on Windows.
 - Subfolders and any files are allowed (up to 80 MB); executable files keep their
   executable bit.
 
