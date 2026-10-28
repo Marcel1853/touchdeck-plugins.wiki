@@ -65,3 +65,5 @@ Ein Plugin kann Pakete voraussetzen: `.tdicons`-Dateien in den Plugin-Ordner leg
 ```
 
 Fehlt das Paket beim Installieren, importiert TouchDeck es automatisch.
+Statt einer Datei darf ein Eintrag auch ein Link auf `https://github.com/…` sein, z. B.
+`"https://github.com/ich/mein-paket/releases/download/v1.0/mein-paket.tdicons"`; TouchDeck lädt ihn einmal herunter.

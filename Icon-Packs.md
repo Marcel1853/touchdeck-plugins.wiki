@@ -65,3 +65,5 @@ A plugin can require packs: put `.tdicons` files into the plugin folder and list
 ```
 
 If the pack is missing when the plugin is installed, TouchDeck imports it automatically.
+Instead of a file, an entry can be a link on `https://github.com/…`, e.g.
+`"https://github.com/me/my-pack/releases/download/v1.0/my-pack.tdicons"`; TouchDeck downloads it once.

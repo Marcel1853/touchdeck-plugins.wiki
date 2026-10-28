@@ -41,6 +41,44 @@ Statt `main` gibt es einen Startbefehl:
 - Unterordner und beliebige Dateien sind erlaubt (bis 80 MB), ausführbare Dateien
   behalten ihr Ausführrecht.
 
+## Mods für Spiele
+
+Ein erweitertes Plugin kann den Mod mitbringen, den sein Spiel braucht, und
+TouchDeck legt ihn mit einem Klick in den Mod-Ordner des Spiels (Plugin-Karte › „🧩 Mod installieren“):
+
+```json
+"mods": [{
+  "name": "TouchDeck Bridge",
+  "file": "TouchDeckBridge_*.zip",
+  "unpack": true,
+  "keep": ["TouchDeckBridge/settings.json"],
+  "conflicts": ["TouchDeckBridge-dev"],
+  "targets": {
+    "linux":   ["{steamGame:294100}/Mods"],
+    "windows": ["{steamGame:294100}/Mods"],
+    "proton":  ["{proton:1062090}/Documents/Timberborn/Mods"]
+  },
+  "page": "https://steamcommunity.com/sharedfiles/filedetails/?id=…",
+  "hint": { "en": "Switch the mod on in the game.", "de": "Mod im Spiel einschalten." }
+}]
+```
+
+| Feld | Bedeutung |
+|---|---|
+| `file` | Datei im Plugin. Ein `*` steht für die Version: TouchDeck nimmt die neueste passende Datei und liest die Version aus dem Namen – für ein Mod-Update reicht es, die ZIP zu tauschen. |
+| `release` | Statt `file`: `{ "repo": "besitzer/repo", "asset": "Mod_*.zip" }` – TouchDeck nimmt die passende Datei aus dem **neuesten GitHub-Release** des Repos; die Version kommt aus dem `*` oder dem Release-Tag. Die regelmäßige Update-Suche schaut nach neuen Releases, die Karte bietet dann „Mod aktualisieren“ an. |
+| `url` | Statt `file`: fester Download-Link auf `https://github.com/…`. Dann `version` angeben. |
+| `sha256` | Optionale Prüfsumme; passt sie nicht, installiert TouchDeck nicht. |
+| `unpack` | `true`: ZIP in den Ordner entpacken (RimWorld, Timberborn). Sonst wird die Datei so kopiert (Factorio), ältere Dateien nach demselben Muster werden entfernt. |
+| `keep` | Dateien, die der Mod selbst schreibt (Einstellungen); bleiben beim Aktualisieren erhalten. |
+| `conflicts` | Andere Fassungen, die TouchDeck nicht anfassen darf (z. B. ein Entwicklungsordner). Liegt eine davon im Ordner, zeigt TouchDeck sie an und installiert nicht. |
+| `targets` | Mod-Ordner je System. `proton` = Windows-Spiel unter Linux. Platzhalter: `{home}`, `{appdata}`, `{localappdata}`, `{documents}`, `{steamGame:APPID}` (Spielordner in einer beliebigen Steam-Bibliothek), `{proton:APPID}` (Benutzerordner im Proton-Prefix). Ordner, die es auf dem PC nicht gibt, fallen weg. |
+| `page` | Optionaler Link zur Mod-Seite (Steam Workshop, Mod-Portal). |
+| `hint` | Erscheint nach dem Installieren, z. B. dass man den Mod im Spiel einschalten muss. |
+
+TouchDeck fragt vor dem Installieren, zeigt den Zielordner und bietet „Mod aktualisieren“ an, wenn
+das Plugin eine neuere Fassung mitbringt. Außerhalb des Zielordners wird nichts geschrieben.
+
 ## Nachrichten
 
 Eine JSON-Nachricht pro Zeile: von TouchDeck auf **stdin**, an TouchDeck auf
