@@ -35,7 +35,10 @@ Auswahlwerten) darf statt eines Texts eine Übersetzung sein:
 ```
 
 TouchDeck zeigt die eingestellte Sprache; fehlt sie, Englisch, sonst Deutsch, sonst die
-erste. Sprachkürzel: zwei Buchstaben (`de`, `en`, `fr`) oder mit Land (`pt-br`).
+erste. Sprachkürzel: zwei Buchstaben (`de`, `en`, `fr`) oder mit Land (`pt-br`, auch
+`pt-BR`). TouchDeck selbst gibt es auf `de`, `en`, `es`, `fr`, `pl`, `pt-br`, `ru` und `zh-cn`.
+Die Beschreibung im Marktplatz kommt aus `README.<sprache>.md` (z. B. `README.pt-BR.md`),
+sonst aus `README.md` – die sollte daher auf Englisch sein.
 Kennungen (`id`, `key`) bleiben immer gleich – nur die Anzeige wird übersetzt.
 
 ### Aktionen und Auslöser

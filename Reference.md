@@ -36,7 +36,9 @@ translation instead of a plain text:
 
 TouchDeck shows the configured language; if it is missing, English, then German, then
 the first one. Language codes: two letters (`de`, `en`, `fr`) or with country
-(`pt-br`). Identifiers (`id`, `key`) always stay the same – only what is shown gets
+(`pt-br`, also `pt-BR`). TouchDeck itself comes in `de`, `en`, `es`, `fr`, `pl`, `pt-br`, `ru`
+and `zh-cn`. The marketplace description comes from `README.<language>.md` (e.g.
+`README.pt-BR.md`), otherwise from `README.md` – so that one should be in English. Identifiers (`id`, `key`) always stay the same – only what is shown gets
 translated.
 
 ### Actions and triggers
