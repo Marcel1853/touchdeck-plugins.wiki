@@ -20,7 +20,9 @@
 | `permissions.status` | | `true`: read connected devices and the state of OBS, Twitch, Discord (regular plugins only) |
 | `lives` | | own live displays `[{ "id", "label" }]` – in the editor under “Plugin › Label” |
 | `looks` | | designs for buttons and sliders (see [[Icon packs|Icon-Packs]]) |
-| `iconPacks` | | bundled icon packs (`.tdicons` in the plugin folder) that are imported on install |
+| `iconPacks` | | icon packs that are imported on install: `.tdicons` files in the plugin folder, or links to such a file on `https://github.com/…` (see [[Icon packs|Icon-Packs]]) |
+| `platforms` | | operating systems the plugin runs on: `["linux"]`, `["windows"]` or both; missing = everywhere. Elsewhere the marketplace shows “Linux only” and TouchDeck does not start it |
+| `mods` | | game mods the plugin brings; TouchDeck puts them into the game's mod folder with one click (advanced plugins only, see [[Advanced plugins|Advanced-Plugins]]) |
 | `settings` | | plugin settings (see below) |
 | `actions` | | actions (up to 50) |
 | `triggers` | | triggers (up to 50) |

@@ -48,8 +48,9 @@ If your plugin lives in a sub-folder of a repo (several plugins in one repo), ad
 `"path": "folder/of/the/plugin"`. If it only runs on some systems, add the same
 `"platforms"` list as in your `plugin.json`, e.g. `["linux"]`. In TouchDeck you can also enter `owner/repo/folder`.
 
-Your `README.md` is shown in the marketplace as the description (button “📖 Description”),
-`README.de.md` for German users if it exists. Relative images such as
+Your `README.md` is shown in the marketplace as the description (button “📖 Description”) –
+write it in English. If there is a `README.<language>.md` for the user's language (e.g.
+`README.de.md`, `README.pt-BR.md`), TouchDeck shows that one instead. Relative images such as
 `![Screenshot](screenshot.png)` are loaded from your repo.
 
 Please read the [[Guidelines]] first.
@@ -64,12 +65,13 @@ Please read the [[Guidelines]] first.
 
 ## Updates
 
-TouchDeck regularly checks for new versions of plugins installed from GitHub or the marketplace. For an
-update:
+TouchDeck checks for new versions of plugins installed from GitHub or the marketplace one minute after
+it starts and then every six hours. For an update:
 
 1. Raise `version` in `plugin.json` (e.g. `1.2.0` → `1.3.0`).
 2. Push it or create a new release.
 
 Users then see “Update to 1.3.0” and update with one click; their settings are kept. Changed ready-made
 pages (`.tdprofile`) are replaced if they want. Bundled icon packs need a higher `version` in
-`pack.json` to be updated too.
+`pack.json` to be updated too. Game mods are compared by their version (from the file name or the
+GitHub release); the plugin card then offers “Update mod”.

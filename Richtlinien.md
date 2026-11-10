@@ -20,7 +20,10 @@ Was ein gutes Plugin ausmacht – und was im Marktplatz nicht aufgenommen wird.
 - Daten der Nutzer ohne deren Wissen sammeln oder verschicken.
 - Versteckte Funktionen, die nicht im README stehen.
 - Nachgeladener Code aus dem Internet, der nicht im Repo steht (bei erweiterten
-  Plugins): Was läuft, muss im Repo nachlesbar sein.
+  Plugins): Was läuft, muss im Repo nachlesbar sein. Einzige Ausnahme sind Mods für Spiele, die über
+  `mods` installiert werden – sie kommen aus dem Plugin-Ordner oder von GitHub, und auch ihr
+  Quelltext muss öffentlich sein.
+- Ein Plugin, das nur auf einem System läuft und das nicht sagt: mit `platforms` angeben.
 - Plugins, die Rechte anderer verletzen (z. B. fremde Bilder oder Marken ohne
   Erlaubnis).
 

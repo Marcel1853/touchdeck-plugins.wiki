@@ -100,13 +100,30 @@ td.notify('Fertig', 'Der Upload ist durch');   // braucht "notify": true
 td.log('Info'); td.warn('Achtung'); console.log('geht auch');
 ```
 
+## Ereignisse, Live-Anzeigen, Bedienfeld und Daten
+
+Normale Plugins können mehr als Aktionen – jedes davon braucht seine Berechtigung in `plugin.json`
+und ist in der [[Referenz]] beschrieben:
+
+```js
+td.on('page_view', (data) => td.log(JSON.stringify(data)));   // "events": true – auf TouchDeck reagieren
+td.live.set('strom', { text: '35,2 MW', number: 35.2 });      // eigene Live-Anzeige aus "lives"
+td.deck.showPage('OBS');                                      // "deck": true – Bedienfeld steuern
+td.saver.set({ title: 'Server', text: '7 Spieler' });         // "deck": true – Karte auf dem Bildschirmschoner
+const s = td.status();                                        // "status": true – Geräte, OBS, Twitch, Discord
+```
+
+Eine Aktion kann statt einer Meldung auch **Daten zurückgeben** (`return { players: 7 }` plus
+`returns` in `plugin.json`). TouchDeck zeigt sie als Liste auf einem Button und gibt sie an die
+folgenden Aktionen weiter.
+
 ## Grenzen
 
 | | |
 |---|---|
 | Speicher | 32 MB |
 | Rechenzeit | 5 Sekunden je Aufruf (danach Abbruch) |
-| Größe | 10 MB, nur Dateien im Hauptordner (`.js`, `.json`, `.md`, `.txt`, Bilder) |
+| Größe | 10 MB insgesamt, 2 MB je Datei; `.js`, `.json`, `.md`, `.txt` im Hauptordner, Bilder, fertige Seiten (`.tdprofile`) und Icon-Pakete (`.tdicons`) auch in Unterordnern (bis drei Ebenen) |
 
 Alle Aufrufe sind synchron, `await` ist nicht nötig. Jedes Plugin läuft in einem
 eigenen Thread, langsame Anfragen halten TouchDeck nicht auf.

@@ -29,11 +29,24 @@ installieren es viel lieber.
 - [[Erweiterte Plugins]] – eigene Programme, Nachrichten, Beispiele in Python und Node.js
 
 **Referenz**
-- [[Referenz]] – `plugin.json`, Feldtypen, `td`-Objekt, Nachrichten
+- [[Referenz]] – `plugin.json`, Übersetzungen, Feldtypen, `td`-Objekt, Nachrichten
+- [[Icon-Pakete]] – Bildersammlungen und Designs, einzeln oder mit einem Plugin mitgeliefert
 
 **Sonstiges**
 - [[Richtlinien]] – was ein gutes Plugin ausmacht, Lizenzen
 - [[Fehlersuche]] – wenn etwas nicht klappt
+
+## Was ein Plugin mitbringen kann
+
+- **Aktionen und Auslöser** – der Kern jedes Plugins.
+- **Live-Anzeigen** auf Buttons, auch als Graph, und **Karten auf dem Bildschirmschoner**.
+- **Daten**, die eine Aktion zurückgibt und die TouchDeck als Liste anzeigt.
+- **Fertige Seiten** (`.tdprofile`), die Nutzer mit einem Klick importieren.
+- **Icon-Pakete und Designs**, die mit dem Plugin installiert werden.
+- **Mods für Spiele** (erweiterte Plugins): TouchDeck findet den Mod-Ordner des Spiels und
+  installiert den Mod mit einem Klick.
+- **Übersetzungen** für jeden Text – TouchDeck gibt es in acht Sprachen, fehlt eine, gilt Englisch.
+- **Updates**: TouchDeck sucht selbst nach neuen Versionen und weist den Nutzer darauf hin.
 
 Beispiele zum Kopieren liegen im Repo unter
 [`examples/`](https://github.com/Marcel1853/touchdeck-plugins/tree/main/examples).

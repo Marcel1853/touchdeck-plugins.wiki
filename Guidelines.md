@@ -32,7 +32,9 @@ That does **not** mean anyone may copy or reuse it.
 - Collecting or sending users' data without their knowledge.
 - Hidden features that are not mentioned in the README.
 - Code downloaded from the internet that is not in the repo (for advanced plugins):
-  whatever runs must be readable in the repo.
+  whatever runs must be readable in the repo. The one exception are game mods installed through
+  `mods` – they come from the plugin folder or from GitHub, and their source must be public too.
+- A plugin that only works on one system without saying so: state it with `platforms`.
 - Plugins that violate others' rights (e.g. foreign images or trademarks without
   permission).
 

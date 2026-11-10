@@ -99,13 +99,29 @@ td.notify('Done', 'The upload has finished');   // needs "notify": true
 td.log('Info'); td.warn('Careful'); console.log('works too');
 ```
 
+## Events, live displays, deck and data
+
+Regular plugins can do more than actions – each of these needs its permission in `plugin.json`
+and is described in the [[Reference]]:
+
+```js
+td.on('page_view', (data) => td.log(JSON.stringify(data)));   // "events": true – react to TouchDeck
+td.live.set('power', { text: '35.2 MW', number: 35.2 });      // own live display from "lives"
+td.deck.showPage('OBS');                                      // "deck": true – control the deck
+td.saver.set({ title: 'Server', text: '7 players' });         // "deck": true – card on the screensaver
+const s = td.status();                                        // "status": true – devices, OBS, Twitch, Discord
+```
+
+An action can also **return data** instead of a message (`return { players: 7 }` plus `returns` in
+`plugin.json`). TouchDeck shows it as a list on a button and passes it to the following actions.
+
 ## Limits
 
 | | |
 |---|---|
 | Memory | 32 MB |
 | Computing time | 5 seconds per call (then it is stopped) |
-| Size | 10 MB, only files in the root folder (`.js`, `.json`, `.md`, `.txt`, images) |
+| Size | 10 MB in total, 2 MB per file; `.js`, `.json`, `.md`, `.txt` in the root folder, images, ready-made pages (`.tdprofile`) and icon packs (`.tdicons`) also in sub-folders (up to three levels) |
 
 All calls are synchronous, no `await` needed. Each plugin runs in its own thread, slow
 requests don't hold up TouchDeck.

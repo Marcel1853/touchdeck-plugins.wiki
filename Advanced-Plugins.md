@@ -91,7 +91,7 @@ Everything on **stderr** goes into the log. There is no open network port.
 **From TouchDeck**
 
 ```json
-{"type":"start","plugin":{"id":"…","name":"…","version":"…"},"settings":{…},"touchdeck":"0.11.0"}
+{"type":"start","plugin":{"id":"…","name":"…","version":"…"},"settings":{…},"touchdeck":"0.12.3"}
 {"type":"action","requestId":"r_1","id":"go","params":{…},"info":{"buttonId":"…","event":{…}}}
 {"type":"value","requestId":"…","value":"…"}
 {"type":"event","kind":"page_view","data":{…}}
@@ -118,8 +118,8 @@ Everything on **stderr** goes into the log. There is no open network port.
 - `call` with the answer `reply`: the same functions as `td.live` / `td.deck` / `td.status` for
   regular plugins – `live.set` (`id`, `value`), `deck.pages`, `deck.showPage` (`page`),
   `deck.setLook` (`button`, `look`), `deck.resetLook` (`button`), `deck.timer` (`name`, `op`,
-  `seconds`), `status`. Advanced plugins need no permission for this, `live.set` only the ID in
-  `lives`.
+  `seconds`), `saver.set` (`title`, `text`, `items`, `color`), `saver.clear`, `status`. Advanced
+  plugins need no permission for this, `live.set` only the ID in `lives`.
 - `result` with `data`: returning data, see [[Reference]].
 
 - Every `action` needs exactly one `result` with the same `requestId` (within 30

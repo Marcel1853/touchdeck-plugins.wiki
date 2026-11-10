@@ -49,8 +49,9 @@ Liegt dein Plugin in einem Unterordner eines Repos (mehrere Plugins in einem Rep
 Liste `"platforms"` wie in deiner `plugin.json` dazu, z. B. `["linux"]`. In TouchDeck kannst du auch `besitzer/repo/ordner`
 eingeben.
 
-Deine `README.md` erscheint im Marktplatz als Beschreibung (Knopf „📖 Beschreibung“), für
-deutsche Nutzer die `README.de.md`, falls vorhanden. Bilder mit relativem Pfad wie
+Deine `README.md` erscheint im Marktplatz als Beschreibung (Knopf „📖 Beschreibung“) –
+schreib sie auf Englisch. Gibt es eine `README.<sprache>.md` für die Sprache des Nutzers (z. B.
+`README.de.md`, `README.pt-BR.md`), zeigt TouchDeck stattdessen diese. Bilder mit relativem Pfad wie
 `![Bildschirmfoto](bildschirmfoto.png)` werden aus deinem Repo geladen.
 
 Bitte vorher die [[Richtlinien]] lesen.
@@ -65,12 +66,14 @@ Bitte vorher die [[Richtlinien]] lesen.
 
 ## Updates
 
-TouchDeck sucht regelmäßig nach neuen Versionen von Plugins, die über GitHub oder den Marktplatz
-installiert wurden. Für ein Update:
+TouchDeck sucht eine Minute nach dem Start und danach alle sechs Stunden nach neuen Versionen von
+Plugins, die über GitHub oder den Marktplatz installiert wurden. Für ein Update:
 
 1. `version` in `plugin.json` hochzählen (z. B. `1.2.0` → `1.3.0`).
 2. Hochladen bzw. einen neuen Release anlegen.
 
 Nutzer sehen dann „Update auf 1.3.0“ und aktualisieren mit einem Klick; ihre Einstellungen bleiben.
 Geänderte fertige Seiten (`.tdprofile`) werden auf Wunsch ersetzt. Mitgelieferte Icon-Pakete brauchen
-eine höhere `version` in `pack.json`, damit sie mit aktualisiert werden.
+eine höhere `version` in `pack.json`, damit sie mit aktualisiert werden. Mods für Spiele werden
+über ihre Version verglichen (aus dem Dateinamen oder dem GitHub-Release); die Plugin-Karte bietet
+dann „Mod aktualisieren“ an.

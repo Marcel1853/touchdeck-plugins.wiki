@@ -20,7 +20,9 @@
 | `permissions.status` | | `true`: verbundene Geräte und Zustand von OBS, Twitch, Discord lesen (nur normale Plugins) |
 | `lives` | | eigene Live-Anzeigen `[{ "id", "label" }]` – im Editor unter „Plugin › Bezeichnung“ |
 | `looks` | | Designs für Buttons und Regler (siehe [[Icon-Pakete]]) |
-| `iconPacks` | | mitgelieferte Icon-Pakete (`.tdicons` im Plugin-Ordner), die beim Installieren importiert werden |
+| `iconPacks` | | Icon-Pakete, die beim Installieren importiert werden: `.tdicons`-Dateien im Plugin-Ordner oder Links zu einer solchen Datei auf `https://github.com/…` (siehe [[Icon-Pakete]]) |
+| `platforms` | | Betriebssysteme, auf denen das Plugin läuft: `["linux"]`, `["windows"]` oder beides; fehlt es, gilt: überall. Sonst zeigt der Marktplatz „nur Linux“, und TouchDeck startet es nicht |
+| `mods` | | Mods für Spiele, die das Plugin mitbringt; TouchDeck legt sie mit einem Klick in den Mod-Ordner des Spiels (nur erweiterte Plugins, siehe [[Erweiterte Plugins]]) |
 | `settings` | | Einstellungen des Plugins (siehe unten) |
 | `actions` | | Aktionen (bis 50) |
 | `triggers` | | Auslöser (bis 50) |
